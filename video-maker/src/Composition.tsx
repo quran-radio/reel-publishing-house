@@ -1,4 +1,6 @@
 import { AbsoluteFill, Html5Audio, Series } from "remotion";
+import { linearTiming, TransitionSeries } from "@remotion/transitions";
+import { fade } from "@remotion/transitions/fade";
 
 function VerseComp({
   verse,
@@ -15,17 +17,11 @@ function VerseComp({
 }) {
   return (
     <AbsoluteFill className=" text-center justify-center bg-white outline-10 -outline-offset-10 outline-black outline-solid">
-      <div className="pl-30 pr-45 pt-72 pb-72 bg-clip-content w-full h-full">
+      <div className="pl-30 pr-45 pt-40 pb-100 bg-clip-content w-full h-full">
         <div className="flex flex-col h-full justify-between ">
-          <div className="w-full flex flex-col gap-8 text-5xl text-right">
-            <div className="font-uthmani text-5xl ">
-              سورة {surahMetadata["name_arabic"]}
-            </div>
-            <div className="font-serif ">Surah {surahMetadata["name"]}</div>
-          </div>
           <div className="flex flex-col gap-8">
             <div className="w-full text-right align-bottom">
-              <div className="w-[80%] float-right text-7xl font-uthmani font-black leading-30 ">
+              <div className="w-[80%] float-right text-7xl font-uthmani font-black leading-30 pt-100">
                 {verse}
               </div>
             </div>
@@ -66,20 +62,64 @@ export const MyComposition = ({
 }) => {
   return (
     <>
-      <Series>
+      <TransitionSeries>
+        <TransitionSeries.Sequence durationInFrames={30}>
+          <AbsoluteFill className="bg-white"></AbsoluteFill>
+        </TransitionSeries.Sequence>
+        <TransitionSeries.Transition
+          presentation={fade()}
+          timing={linearTiming({ durationInFrames: 30 })}
+        ></TransitionSeries.Transition>
+        <TransitionSeries.Sequence durationInFrames={90}>
+          <AbsoluteFill className="bg-white">
+            <div className="pl-30 pr-45 pt-72 pb-72 bg-clip-content w-full h-full">
+              <div className="flex flex-col h-full justify-between ">
+                <div className="w-full flex flex-col gap-8 text-5xl text-right">
+                  <div className="font-uthmani text-5xl ">
+                    سورة {verses.surahMetadata["name_arabic"]}
+                  </div>
+                  <div className="font-serif ">
+                    Surah {verses.surahMetadata["name"]}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </AbsoluteFill>
+        </TransitionSeries.Sequence>
+        <TransitionSeries.Transition
+          presentation={fade()}
+          timing={linearTiming({ durationInFrames: 30 })}
+        ></TransitionSeries.Transition>
+        <TransitionSeries.Sequence durationInFrames={60}>
+          <AbsoluteFill className="bg-white"></AbsoluteFill>
+        </TransitionSeries.Sequence>
         {verses.versesArr.map((val) => (
-          <Series.Sequence durationInFrames={val.duration}>
-            <VerseComp
-              verse={val.verse}
-              verse_number={val.verse_number}
-              transliteration={val.transliteration}
-              translation={val.translation}
-              surahMetadata={verses.surahMetadata}
-            />
-            <Html5Audio src={val.verse_audio} volume={1} />
-          </Series.Sequence>
+          <>
+            <TransitionSeries.Transition
+              presentation={fade()}
+              timing={linearTiming({ durationInFrames: 30 })}
+            ></TransitionSeries.Transition>
+
+            <TransitionSeries.Sequence durationInFrames={val.duration}>
+              <VerseComp
+                verse={val.verse}
+                verse_number={val.verse_number}
+                transliteration={val.transliteration}
+                translation={val.translation}
+                surahMetadata={verses.surahMetadata}
+              />
+              <Html5Audio src={val.verse_audio} volume={1} />
+            </TransitionSeries.Sequence>
+            <TransitionSeries.Transition
+              presentation={fade()}
+              timing={linearTiming({ durationInFrames: 30 })}
+            ></TransitionSeries.Transition>
+            <TransitionSeries.Sequence durationInFrames={60}>
+              <AbsoluteFill className="bg-white"></AbsoluteFill>
+            </TransitionSeries.Sequence>
+          </>
         ))}
-      </Series>
+      </TransitionSeries>
     </>
   );
 };

@@ -210,7 +210,7 @@ export const RemotionRoot: React.FC = () => {
 
           return {
             fps: fps,
-            durationInFrames: Math.round(total_duration),
+            durationInFrames: Math.round(total_duration) + 120,
             props: {
               ...props,
               verses: {

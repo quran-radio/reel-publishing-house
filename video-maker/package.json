@@ -12,6 +12,7 @@
     "@remotion/cli": "^4.0.537",
     "@remotion/media-utils": "^4.0.537",
     "@remotion/tailwind-v4": "^4.0.537",
+    "@remotion/transitions": "4.0.537",
     "dotenv": "^17.4.2",
     "langchain": "^1.5.18",
     "mediabunny": "^1.62.0",
@@ -31,7 +32,7 @@
     "prettier": "3.9.4",
     "typescript": "5.7.3",
     "vitest": "^4.1.12",
-    "webpack": "^5.112.0",
+    "webpack": "^5.113.0",
     "webpack-cli": "^7.2.3"
   },
   "scripts": {
