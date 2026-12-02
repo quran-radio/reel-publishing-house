@@ -1,4 +1,4 @@
-import { AbsoluteFill, Html5Audio, Series } from "remotion";
+import { AbsoluteFill, Html5Audio } from "remotion";
 import { linearTiming, TransitionSeries } from "@remotion/transitions";
 import { fade } from "@remotion/transitions/fade";
 
@@ -7,21 +7,19 @@ function VerseComp({
   transliteration,
   translation,
   verse_number,
-  surahMetadata,
 }: {
   verse: string;
   transliteration: string;
   translation: string;
   verse_number: number;
-  surahMetadata: object;
 }) {
   return (
-    <AbsoluteFill className=" text-center justify-center bg-white outline-10 -outline-offset-10 outline-black outline-solid">
-      <div className="pl-30 pr-45 pt-40 pb-100 bg-clip-content w-full h-full">
-        <div className="flex flex-col h-full justify-between ">
+    <AbsoluteFill className=" text-center justify-center bg-white outline-20 -outline-offset-20 outline-green-900 outline-solid">
+      <div className="pl-30 pr-45 pb-100 bg-clip-content w-full h-full">
+        <div className="flex flex-col h-full gap-30 justify-evenly">
           <div className="flex flex-col gap-8">
             <div className="w-full text-right align-bottom">
-              <div className="w-[80%] float-right text-7xl font-uthmani font-black leading-30 pt-100">
+              <div className="w-[80%] float-right text-7xl font-uthmani font-black leading-30 pt-90">
                 {verse}
               </div>
             </div>
@@ -71,16 +69,23 @@ export const MyComposition = ({
           timing={linearTiming({ durationInFrames: 30 })}
         ></TransitionSeries.Transition>
         <TransitionSeries.Sequence durationInFrames={90}>
-          <AbsoluteFill className="bg-white">
-            <div className="pl-30 pr-45 pt-72 pb-72 bg-clip-content w-full h-full">
-              <div className="flex flex-col h-full justify-between ">
-                <div className="w-full flex flex-col gap-8 text-5xl text-right">
-                  <div className="font-uthmani text-5xl ">
-                    سورة {verses.surahMetadata["name_arabic"]}
+          <AbsoluteFill className="bg-white ">
+            <div className="pl-30 pr-45 pt-40 pb-72 bg-clip-content w-full h-full">
+              <div className="flex flex-col h-full justify-evenly">
+                <div className="flex flex-col  justify-between ">
+                  <div className="w-full flex flex-col gap-8 text-6xl text-right">
+                    <div className="font-uthmani ">
+                      سورة {verses.surahMetadata["name_arabic"]}
+                    </div>
+                    <div className="font-serif ">
+                      Surah {verses.surahMetadata["name"]}
+                    </div>
                   </div>
-                  <div className="font-serif ">
-                    Surah {verses.surahMetadata["name"]}
-                  </div>
+                </div>
+
+                <div className="flex flex-col text-6xl font-serif gap-7">
+                  <div className="text-5xl"> Recited by</div>
+                  <div>Mishary Al Afasy</div>
                 </div>
               </div>
             </div>
@@ -106,7 +111,6 @@ export const MyComposition = ({
                 verse_number={val.verse_number}
                 transliteration={val.transliteration}
                 translation={val.translation}
-                surahMetadata={verses.surahMetadata}
               />
               <Html5Audio src={val.verse_audio} volume={1} />
             </TransitionSeries.Sequence>
