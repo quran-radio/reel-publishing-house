@@ -137,9 +137,9 @@ function verse_getter(
 }
 
 export const RemotionRoot: React.FC = () => {
-  const surah = 76;
-  const start_verse = 1;
-  const end_verse = 7;
+  const surah = Number.parseInt(process.env["surah"]!);
+  const start_verse = Number.parseInt(process.env["start_verse"]!);
+  const end_verse = Number.parseInt(process.env["end_verse"]!);
 
   return (
     <>
