@@ -13,8 +13,16 @@ function VerseComp({
   translation: string;
   verse_number: number;
 }) {
+  // making rendering more resilient by removing:
+  //    - transliteration if verse is medium length
+  //    -- translation if verse is kinda long
+  if (verse.split(" ").length > 16) transliteration = "__________";
+  if (verse_number !== 0 && !transliteration.includes("_")) {
+    transliteration = `${verse_number}. ${transliteration} `;
+  }
+  if (verse.split(" ").length > 24) translation = "";
   return (
-    <AbsoluteFill className=" text-center justify-center bg-white outline-20 -outline-offset-20 outline-green-900 outline-solid">
+    <AbsoluteFill className=" text-center justify-center bg-white ">
       <div className="pl-30 pr-45 pb-100 bg-clip-content w-full h-full">
         <div className="flex flex-col h-full gap-30 justify-evenly">
           <div className="flex flex-col gap-8">
@@ -26,7 +34,6 @@ function VerseComp({
             <div className="w-full">
               <div className="font-serif text-5xl leading-15 text-right w-[80%] float-right">
                 {/*remove digit from ayah number 0 (basmallah)*/}
-                {verse_number === 0 ? undefined : `${verse_number}.`}{" "}
                 {transliteration}
               </div>
             </div>
@@ -35,7 +42,9 @@ function VerseComp({
             <div className="text-[2.5rem] leading-15 text-left w-[80%]">
               {translation}
             </div>
-            <div className="text-3xl text-left">(Sahih International)</div>
+            <div className="text-3xl text-left">
+              {translation !== "" ? "(Sahih International)" : ""}
+            </div>
           </div>
         </div>
       </div>
