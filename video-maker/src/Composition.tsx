@@ -1,6 +1,7 @@
 import { AbsoluteFill, Html5Audio } from "remotion";
 import { linearTiming, TransitionSeries } from "@remotion/transitions";
 import { fade } from "@remotion/transitions/fade";
+import { cn } from "./utility";
 
 function VerseComp({
   verse,
@@ -23,11 +24,21 @@ function VerseComp({
   if (verse.split(" ").length > 24) translation = "";
   return (
     <AbsoluteFill className=" text-center justify-center bg-white ">
-      <div className="pl-30 pr-45 pb-100 bg-clip-content w-full h-full">
+      <div
+        className={cn(
+          "pl-30 pr-45 pb-100 pt-90 bg-clip-content w-full h-full",
+          { "pt-70": translation === "" },
+        )}
+      >
         <div className="flex flex-col h-full gap-30 justify-evenly">
           <div className="flex flex-col gap-8">
             <div className="w-full text-right align-bottom">
-              <div className="w-[80%] float-right text-7xl font-uthmani font-black leading-30 pt-90">
+              <div
+                className={cn(
+                  "w-[80%] float-right text-7xl font-uthmani font-black leading-30 ",
+                  { "w-[95%]": translation === "" },
+                )}
+              >
                 {verse}
               </div>
             </div>
