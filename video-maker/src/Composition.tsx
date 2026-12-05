@@ -78,6 +78,16 @@ export const MyComposition = ({
     }[];
   };
 }) => {
+  const start_verse: number = verses.versesArr[0].verse_number;
+  const end_verse: number =
+    verses.versesArr[verses.versesArr.length - 1].verse_number;
+  let range: string;
+  if (start_verse === end_verse) {
+    range = "Verse " + start_verse.toString();
+  } else {
+    range = `Verses ${start_verse} - ${end_verse}`;
+  }
+
   return (
     <>
       <TransitionSeries>
@@ -100,6 +110,7 @@ export const MyComposition = ({
                     <div className="font-serif ">
                       Surah {verses.surahMetadata["name"]}
                     </div>
+                    <div className="font-serif text-5xl">{range}</div>
                   </div>
                 </div>
 
