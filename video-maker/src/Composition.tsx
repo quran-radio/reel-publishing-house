@@ -21,13 +21,15 @@ function VerseComp({
   if (verse_number !== 0 && !transliteration.includes("_")) {
     transliteration = `${verse_number}. ${transliteration} `;
   }
-  if (verse.split(" ").length > 24) translation = "";
+  let kinda_long: boolean = false;
+  if (verse.split(" ").length > 24) kinda_long = true;
+  if (verse.split(" ").length > 28) translation = "";
   return (
     <AbsoluteFill className=" text-center justify-center bg-white ">
       <div
         className={cn(
           "pl-30 pr-45 pb-100 pt-90 bg-clip-content w-full h-full",
-          { "pt-70": translation === "" },
+          { "pt-70": translation === "", "pt-80": kinda_long },
         )}
       >
         <div className="flex flex-col h-full gap-30 justify-evenly">
@@ -36,7 +38,10 @@ function VerseComp({
               <div
                 className={cn(
                   "w-[80%] float-right text-7xl font-uthmani font-black leading-30 ",
-                  { "w-[95%]": translation === "" },
+                  {
+                    "w-[95%]": translation === "",
+                    "text-6xl leading-28": kinda_long,
+                  },
                 )}
               >
                 {verse}
