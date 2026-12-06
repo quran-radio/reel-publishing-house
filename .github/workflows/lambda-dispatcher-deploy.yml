@@ -3,7 +3,7 @@ name: Deploy AWS Lambda Worklow Dispatcher
 on:
   push:
     branches: 
-      - master
+      - main
     paths:
       - 'lambda-workflow-dispatcher/**'
   workflow_dispatch:
@@ -24,7 +24,7 @@ jobs:
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v6
         with:
-          role-to-assume: arn:aws:iam::781911158210:role/Github_Actions_Ridgeway_Warrior
+          role-to-assume: arn:aws:iam::781911158210:role/Github-Quran-Radio-Lambda
           aws-region: us-west-2
       
       - name: Setup Node
@@ -49,5 +49,5 @@ jobs:
       - name: Deploy Lambda Function
         uses: aws-actions/aws-lambda-deploy@v1
         with:
-          function-name: ridgway-warrior-workflow-caller 
+          function-name: quran-radio-workflow-caller 
           code-artifacts-dir: lambda-workflow-dispatcher/dist
