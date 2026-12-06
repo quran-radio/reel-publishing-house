@@ -9,10 +9,10 @@ export async function handler(event) {
   })
 
   const response = await octokit.request('POST /repos/{owner}/{repo}/actions/workflows/{workflow_id}/dispatches', {
-    owner: "ridgeway-warrior",
-    repo: 'ridgeway-warrior',
+    owner: "quran-radio",
+    repo: 'reel-publishing-house',
     workflow_id: 'send_reel.yml',
-    ref: 'master',
+    ref: 'main',
     headers: {
       'X-GitHub-Api-Version': '2026-03-10'
     }
