@@ -109,7 +109,7 @@ export const MyComposition = ({
               <div className="flex flex-col h-full justify-evenly">
                 <div className="flex flex-col  justify-between ">
                   <div className="w-full flex flex-col gap-8 text-6xl text-right">
-                    <div className="font-uthmani ">
+                    <div className="font-uthmani text-7xl">
                       سورة {verses.surahMetadata["name_arabic"]}
                     </div>
                     <div className="font-serif ">
