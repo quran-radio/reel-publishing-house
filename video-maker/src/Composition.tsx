@@ -17,13 +17,16 @@ function VerseComp({
   // making rendering more resilient by removing:
   //    - transliteration if verse is medium length
   //    -- translation if verse is kinda long
-  if (verse.split(" ").length > 16) transliteration = "__________";
+  const transCopy = transliteration;
+  if (transCopy.split(/[\w\s]/).length > 100) transliteration = "__________";
   if (verse_number !== 0 && !transliteration.includes("_")) {
     transliteration = `${verse_number}. ${transliteration} `;
   }
   let kinda_long: boolean = false;
-  if (verse.split(" ").length > 24) kinda_long = true;
-  if (verse.split(" ").length > 28) translation = "";
+  if (transCopy.split(/[\w\s]/).length > 150) kinda_long = true;
+  if (transCopy.split(/[\w\s]/).length > 200) translation = "";
+
+  console.log(verse, kinda_long, transCopy.split(/[\w\s]/).length);
   return (
     <AbsoluteFill className=" text-center justify-center bg-white ">
       <div
