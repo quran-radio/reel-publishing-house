@@ -86,7 +86,11 @@ export const MyComposition = ({
     }[];
   };
 }) => {
-  const start_verse: number = verses.versesArr[0].verse_number;
+  // skip basmallah if its not surah fatiha
+  const start_verse: number =
+    verses.versesArr[0].verse_number === 0
+      ? 1
+      : verses.versesArr[0].verse_number;
   const end_verse: number =
     verses.versesArr[verses.versesArr.length - 1].verse_number;
   let range: string;
